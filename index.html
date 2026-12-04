@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유니폼 차감·환급 조회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0d3b8e,#081a3d);--card:light-dark(#fff,#13254d);--ink:light-dark(#14213d,#eef2fb);--sub:light-dark(#5b6785,#a8b4d3);--line:light-dark(#e3e8f2,#263a68);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 40px}
+header{color:var(--on);padding:8px 4px 20px}
+header p{margin:0;font-size:14px;opacity:.8}
+h1{margin:4px 0 0;font-size:clamp(26px,7vw,34px);line-height:1.15;font-weight:900;text-wrap:balance}
+.search{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.search label{font-weight:700;font-size:15px;display:block;margin-bottom:8px}
+.row{display:flex;gap:8px}
+input{flex:1;font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);min-height:50px}
+input:focus{outline:none;border-color:#2f6be0}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 18px;min-height:50px;background:#2f6be0;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
+.hint{margin:8px 0 0;font-size:13px;color:var(--sub)}
+</style>
+<div class="wrap">
+<header><p>㈜두현에프앤비 · 라이온즈파크 파트타임</p><h1>유니폼 차감·환급 조회</h1></header>
+<style>
+.pay{background:#ffd43b;color:#14213d;border-radius:18px;padding:16px 18px;margin-bottom:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pay small{display:block;font-size:15px;font-weight:700}
+.pay strong{display:block;font-size:clamp(34px,10vw,46px);font-weight:900;line-height:1.15;white-space:nowrap}
+.pay span{font-size:14px}
+</style>
+<div class="pay"><small>11월 급여일 · 유니폼 환급일</small><strong>12월 11일 (금)</strong><span>유니폼 환급 30,000원은 11월 급여에 함께 들어갑니다</span><span style="display:block;margin-top:8px;font-size:14px;font-weight:700">※ 환급금액은 웹앱 <u>근태</u> 화면에는 나오지 않습니다.<br>최종 금액은 <u>급여명세서</u> 업데이트 시 확인해 주세요.</span></div>
+<div style="background:var(--card);color:var(--ink);border-left:6px solid #e03131;border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2)"><b style="color:#e03131;display:block;font-size:16px;margin-bottom:4px">꼭 확인해 주세요</b>오래전에 근무했다가 최근에 유니폼을 반납하신 분들도 사원번호가 부여되었습니다. <b>반드시 웹앱에 로그인하여 환급받을 계좌번호를 확인</b>해 주세요.<strong style="display:block;color:#e03131;font-size:clamp(24px,7vw,32px);font-weight:900;line-height:1.25;margin:10px 0 6px">계좌번호 반드시 확인 필수!!</strong>계좌번호가 바뀌었다면 웹앱에서 <b>[수정]</b> 버튼을 누른 후 수정할 수 있습니다.</div>
+<form class="search" id="f" autocomplete="off">
+<label for="q">이름을 입력해 주세요</label>
+<div class="row"><input id="q" type="search" placeholder="예: 홍길동" enterkeyhint="search"><button type="submit">조회</button></div>
+<p class="hint">이름 전체(2글자 이상)를 입력해 주세요. 동명이인은 이름 뒤 숫자(1, 2)로 구분됩니다.</p>
+</form>
+<style>
+#out{margin-top:18px;display:grid;gap:14px}
+.pass{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:up .25s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.top{padding:16px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-size:22px}
+.tag{font-size:13px;font-weight:700;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px dashed var(--line)}
+.grid div{padding:14px 18px}.grid div+div{border-left:1px dashed var(--line)}
+.grid small{display:block;color:var(--sub);font-size:13px}
+.grid strong{font-size:20px}
+.msg{padding:14px 18px;font-size:15px}
+.empty{background:var(--card);border-radius:18px;padding:18px;color:var(--ink)}
+</style>
+<section id="out" aria-live="polite"></section>
+<style>
+.info{margin-top:22px;color:var(--on);font-size:14px;opacity:.9}
+.info h2{font-size:16px;margin:0 0 6px}
+.info ul{margin:0;padding-left:18px}
+.info li{margin:3px 0}
+</style>
+<section class="info">
+<h2>안내</h2>
+<ul>
+<li>유니폼 보증금 30,000원은 근무 첫 달 급여에서 1회 차감되고, 시즌 종료 후 유니폼을 반납하면 급여로 환급됩니다. (미차감자·미반납자는 조회 시 확인 가능)</li>
+<li><b>11월 환급</b>으로 나오면 11월 급여에 30,000원이 함께 들어갑니다. (급여일 12월 11일)</li>
+<li>유니폼 환급금액은 웹앱 근태 화면에서는 보이지 않고, <b>급여명세서</b>에 반영됩니다. 최종 금액은 급여명세서 업데이트 시 확인해 주세요.</li>
+</ul>
+<h2 style="margin-top:16px">💬 문의</h2>
+<ul>
+<li>👕 유니폼 반납 문의: <b>태규민 매니저</b></li>
+<li>🧾 급여·유니폼 환급 문의: <b>총무팀 김혜민</b></li>
+</ul>
+</section>
+</div>
+<script>
+const D=[["강기석","","4월","","B"],["강미숙","","4월","","B"],["강소연","","3월","11월","A"],["강태영","","3월","11월","A"],["고나을","","4월","11월","A"],["고민수","","4월","","B"],["권민재","","3월","11월","A"],["권민재2","","","","G"],["권영은","","","","G"],["권태한","","3월","","B"],["김가영","","3월","11월","A"],["김경희","","3월","11월","A"],["김고은","","","","G"],["김나영","","4월","","B"],["김다빈","","7월","","B"],["김도아","","4월","","B"],["김도윤","","6월","11월","A"],["김동아","","","","G"],["김동엽","","","","G"],["김동주","","3월","","B"],["김동준","","4월","","B"],["김동혁","","3월","11월","A"],["김민기","","","","C"],["김민서","","3월","","B"],["김민석","","","","G"],["김민선","","8월","11월","A"],["김민성1","","3월","11월","A"],["김성건","","4월","11월","A"],["김수미","","4월","6월","C"],["김시은1","","8월","","B"],["김시은2","","3월","11월","A"],["김유신","","5월","6월","D"],["김은비","","3월","11월","A"],["김은실1","","3월","","B"],["김은실2","","4월","11월","A"],["김장우","","6월","","B"],["김정빈","","3월","9월","D"],["김주혁","","3월","9월","D"],["김지성","","7월","","B"],["김지영","","3월","","B"],["김지헌","","3월","","B"],["김차남","","3월","11월","A"],["김창희","","3월","11월","A"],["김하은","","3월","11월","A"],["김해찬","","6월","","B"],["김현경","","6월","11월","A"],["김현민","","9월","11월","A"],["김현승","","4월","","B"],["김현지","","3월","11월","A"],["김효선","","4월","11월","A"],["김훈","","4월","","B"],["나민재","","","","G"],["노은경","","","","G"],["노희재","","3월","11월","A"],["류현서","","4월","11월","A"],["문경희","","3월","11월","A"],["문현성","","","","G"],["민범기","","5월","","B"],["민혜령","","3월","","B"],["박건우","","7월","","B"],["박경","","4월","11월","A"],["박교동","","3월","11월","A"],["박나연1","","3월","11월","A"],["박민규","","7월","11월","A"],["박서현","","3월","","B"],["박성원","","4월","","B"],["박성진","","","","G"],["박세현","","","","G"],["박세현2","","9월","11월","A"],["박소현2","","3월","11월","A"],["박수진","","4월","","B"],["박원철","","5월","11월","A"],["박윤진","","4월","11월","A"],["박은경","","","","G"],["박정훈","","3월","","B"],["박종혁","","6월","11월","A"],["박준우","","5월","11월","A"],["박지연","","","","C"],["박지영","","6월","","B"],["박지영1","","","","C"],["박지영2","","9월","","B"],["박지훈","","3월","11월","A"],["박태준","","3월","11월","A"],["박해식","","","","G"],["박해익","","","","C"],["박혜은","","3월","","B"],["반민정","","4월","","B"],["배준형","","6월","11월","A"],["서덕인","","4월","","B"],["서승환","","8월","","B"],["서원재","","5월","11월","A"],["서혁재","","3월","","B"],["석온유","","5월","","B"],["손미","","","","C"],["손민준","","5월","10월","D"],["손성훈","","3월","6월","D"],["신성빈","","6월","8월","D"],["신원우","","8월","","B"],["신진하","","","","G"],["신홍섭","","5월","","B"],["양은화","","3월","","B"],["엄호세","","5월","11월","A"],["여도영","","9월","9월","D"],["여은경","","3월","11월","A"],["여종현","","4월","9월","D"],["염은주","","6월","","B"],["오선영","","4월","7월","D"],["우정희","","3월","","B"],["우혜선","","3월","","B"],["유다현","","3월","","B"],["유도윤","","4월","11월","A"],["유서윤","","4월","9월","D"],["유재훈","","3월","11월","A"],["육은아","","3월","11월","A"],["윤선미","","3월","11월","A"],["윤주현","","6월","11월","A"],["이가현","","7월","","B"],["이나현","","3월","11월","A"],["이다윗","","5월","6월","D"],["이다은","","3월","","B"],["이도향","","3월","11월","A"],["이동원","","4월","11월","A"],["이명수","","4월","","B"],["이미경","","4월","5월","D"],["이민경","","","","G"],["이민규","","3월","11월","A"],["이민석","","","","G"],["이상현","","6월","9월","D"],["이상훈","","4월","","B"],["이성훈","","7월","11월","A"],["이세령","","3월","","B"],["이승헌","","3월","11월","A"],["이승훈","","4월","","B"],["이시현","","5월","9월","D"],["이영미","","","","G"],["이영인","","3월","11월","A"],["이영훈","","8월","11월","A"],["이예주","","3월","10월","D"],["이원태","","3월","11월","A"],["이윤검","","4월","11월","A"],["이윤상","","3월","11월","A"],["이윤서","","8월","11월","A"],["이은솔","","3월","11월","A"],["이재승","","3월","","B"],["이재욱","","8월","11월","A"],["이종관","","6월","11월","A"],["이종엽","","","","G"],["이준민","","3월","11월","A"],["이지연","","3월","","B"],["이지현","","3월","11월","A"],["이지혜1","","3월","11월","A"],["이지혜2","","9월","","B"],["이현준","","3월","","B"],["이혜빈","","3월","","B"],["임동하","","3월","11월","A"],["임승혁","","3월","11월","A"],["장남숙(김진)","","3월","11월","A"],["장예서","","3월","","B"],["장현정","","6월","11월","A"],["전기현","","5월","11월","A"],["전은성","","3월","11월","A"],["전지은","","3월","","B"],["전현진","","3월","11월","A"],["전호진","","9월","11월","A"],["정가현","","3월","","B"],["정민아","","3월","11월","A"],["정세현","","","","G"],["정수빈","","","","G"],["정수현(정선영)","","3월","11월","A"],["정승재","","4월","11월","A"],["정시원","","6월","","B"],["정영현","","7월","11월","A"],["정원영","","4월","5월","D"],["정유주","","5월","11월","A"],["정윤준","","","","G"],["정은주","","3월","11월","A"],["정재우","","3월","","B"],["조성희","","6월","","B"],["조승혁","","3월","11월","A"],["조윤아","","4월","11월","A"],["조이령","","3월","","B"],["조자영","","3월","","B"],["주채민","","3월","","B"],["지정빈","","5월","11월","A"],["진재원","","4월","5월","D"],["최미영","","4월","9월","D"],["최영우","","5월","11월","A"],["최예현","","","","G"],["최완석","","4월","","B"],["최은희","","4월","11월","A"],["최주희","","3월","11월","A"],["최준혁","","3월","11월","A"],["최준호","","4월","","B"],["최지원","","3월","","B"],["최지현1","","3월","","B"],["최지현2","","","","G"],["최찬경","","4월","","B"],["추민아","","3월","11월","A"],["추지혜","","3월","","B"],["태규민(준현)","김준현","3월","11월","A"],["하인근","","3월","11월","A"],["하인근(김성미)","","3월","11월","A"],["하정민","","","","G"],["허예림","","4월","10월","D"],["허은진","","4월","11월","A"],["허진영(최문규)","","3월, 4월","6월","D"],["허찬","","3월","11월","A"],["홍수아","","3월","","B"],["홍수환","","3월","4월","D"],["홍예성","","3월","11월","A"],["황소원","","3월","11월","A"],["황주석","","5월","","B"],["정다윤","","2025년","10월","D"],["박소현1","","","","C"],["구가람","","","","C"],["김지혜","","","","C"],["김민욱","","","","C"],["고재욱","","","","C"],["이지인","","","","G"],["김민재1","","2025년","11월","A"]];
+{
+const S={
+ A:{c:'#1f8a4c',t:'11월 환급',m:'11월 급여(12월 11일 지급)에 유니폼 환급 30,000원이 포함됩니다.'},
+ B:{c:'#d9480f',t:'미반납',m:'유니폼이 반납되지 않아 환급되지 않았습니다.'},
+ C:{c:'#6b7280',t:'미차감',m:'이번 근무 기간에 유니폼 보증금이 차감되지 않아 환급 대상이 아닙니다.'},
+ D:{c:'#2f6be0',t:'환급 완료',m:'유니폼 보증금 환급이 완료되었습니다.'},
+ E:{c:'#b45309',t:'환급 내역 없음',m:'보증금이 차감됐지만 환급 기록이 없습니다. 유니폼을 반납했다면 총무팀 김혜민에게 문의해 주세요.'},
+ F:{c:'#7c3aed',t:'확인 중',m:'담당자가 기록을 확인하고 있습니다. 확인되면 따로 안내해 드리겠습니다.'},
+ G:{c:'#6b7280',t:'차감 내역 없음',m:'유니폼 보증금 차감 기록이 없습니다.'}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.replace(/\s+/g,'');
+const out=document.getElementById('out'),q=document.getElementById('q');
+function card(r){const s=S[r[4]];return `<article class="pass"><div class="top" style="background:${s.c}"><b>${esc(r[0])}</b><span class="tag">${s.t}</span></div><div class="grid"><div><small>차감월</small><strong>${esc(r[2]||'-')}</strong></div><div><small>환급월</small><strong>${esc(r[3]||'-')}</strong></div></div><p class="msg">${s.m}</p></article>`}
+function run(){
+ const v=norm(q.value);
+ if(v.length<2){out.innerHTML='<div class="empty">이름을 2글자 이상 입력해 주세요.</div>';return}
+ const base=n=>norm(n).replace(/\(.*?\)/g,'').replace(/[0-9]+$/,'');
+ const hit=D.filter(r=>{const names=[r[0],r[1]].filter(Boolean);return names.some(n=>{const b=base(n),full=norm(n);return b===v.replace(/[0-9]+$/,'')||full===v||norm(n).includes('('+v+')')})});
+ const list=hit.sort((a,b)=>(norm(b[0])===v)-(norm(a[0])===v));
+ out.innerHTML=list.length?list.map(card).join(''):'<div class="empty">해당 이름의 기록이 없습니다. 이름을 다시 확인하거나 총무팀 김혜민에게 문의해 주세요.</div>';
+}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();run();q.blur()});
+}
+</script>
+</body></html>
